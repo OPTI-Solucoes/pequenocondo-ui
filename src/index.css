@@ -159,6 +159,15 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
     }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
 }
 
 .font-display {
