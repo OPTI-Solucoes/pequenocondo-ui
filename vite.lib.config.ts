@@ -16,7 +16,10 @@ const externalDeps = [
 // as dist-lib/fonts/* and dist-lib/logos/*, and makes the published CSS point at
 // ./fonts/* (relative to styles.css).
 function brandAssets(): Plugin {
-  const folders = ["fonts", "logos"]
+  const folders = [
+    { name: "fonts", from: "public/fonts" },
+    { name: "logos", from: "src/assets/logos" },
+  ]
   return {
     name: "pequenocondo-brand-assets",
     writeBundle(options) {
@@ -30,12 +33,12 @@ function brandAssets(): Plugin {
     },
     generateBundle() {
       for (const folder of folders) {
-        const dir = path.resolve(import.meta.dirname, "public", folder)
+        const dir = path.resolve(import.meta.dirname, folder.from)
         if (!fs.existsSync(dir)) continue
         for (const name of fs.readdirSync(dir)) {
           this.emitFile({
             type: "asset",
-            fileName: `${folder}/${name}`,
+            fileName: `${folder.name}/${name}`,
             source: fs.readFileSync(path.join(dir, name)),
           })
         }
