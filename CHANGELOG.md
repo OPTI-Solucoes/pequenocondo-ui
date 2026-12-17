@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 ### Fixed
 - `Logo` no longer imports SVGs from `public/` (Vite warned in dev for each file). The four logos now live in `src/assets/logos/` and are still published as `dist-lib/logos/*` and the `./logos/*` export.
