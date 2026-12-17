@@ -1,0 +1,66 @@
+import {
+  Bell,
+  Building2,
+  Calendar,
+  CalendarCheck,
+  Car,
+  Check,
+  ChevronRight,
+  FileText,
+  Handshake,
+  House,
+  Key,
+  LogOut,
+  Megaphone,
+  MessageCircle,
+  Package,
+  Plus,
+  Receipt,
+  Search,
+  Settings,
+  TrendingUp,
+  TriangleAlert,
+  User,
+  Users,
+  Vote,
+  Wallet,
+  Wrench,
+  X,
+} from "lucide-react"
+
+// Lucide outline icons used by the PequenoCondo design system. The four core
+// actions (Moradores, Reservas, Votacao, Financas) sit in an IconTile.
+export const icons = {
+  house: House,
+  "building-2": Building2,
+  key: Key,
+  vote: Vote,
+  "trending-up": TrendingUp,
+  handshake: Handshake,
+  calendar: Calendar,
+  "calendar-check": CalendarCheck,
+  user: User,
+  bell: Bell,
+  users: Users,
+  wallet: Wallet,
+  receipt: Receipt,
+  megaphone: Megaphone,
+  settings: Settings,
+  "log-out": LogOut,
+  "chevron-right": ChevronRight,
+  plus: Plus,
+  search: Search,
+  check: Check,
+  x: X,
+  "triangle-alert": TriangleAlert,
+  "file-text": FileText,
+  "message-circle": MessageCircle,
+  package: Package,
+  car: Car,
+  wrench: Wrench,
+} as const
+
+export type IconName = keyof typeof icons
+
+export const iconNames = Object.keys(icons) as IconName[]
+

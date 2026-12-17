@@ -63,6 +63,11 @@ export * from "./components/ui/toggle"
 export * from "./components/ui/toggle-group"
 export * from "./components/ui/tooltip"
 
+export * from "./components/brand/app-header"
+export * from "./components/brand/bottom-nav"
+export * from "./components/brand/icon"
+export { iconNames, type IconName } from "./components/brand/icon-registry"
+export * from "./components/brand/icon-tile"
 export * from "./components/brand/logo"
 
 export * from "./components/theme-provider"
