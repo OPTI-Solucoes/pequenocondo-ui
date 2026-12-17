@@ -20,6 +20,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
+import { Logo } from "@/components/brand/logo"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -36,9 +37,11 @@ import {
   BellRingIcon,
   Rows3Icon,
   MessageCircleIcon,
+  ShapesIcon,
 } from "lucide-react"
 
 import { FoundationsSection } from "@/showcase/sections/foundations"
+import { BrandSection } from "@/showcase/sections/brand"
 import { ActionsSection } from "@/showcase/sections/actions"
 import { FormsSection } from "@/showcase/sections/forms"
 import { DataDisplaySection } from "@/showcase/sections/data-display"
@@ -50,6 +53,7 @@ import { ChatSection } from "@/showcase/sections/chat"
 
 const sections = [
   { id: "foundations", label: "Fundamentos", icon: LayoutGridIcon, Component: FoundationsSection },
+  { id: "brand", label: "Marca", icon: ShapesIcon, Component: BrandSection },
   { id: "actions", label: "Ações", icon: MousePointerClickIcon, Component: ActionsSection },
   { id: "forms", label: "Formulários", icon: FormInputIcon, Component: FormsSection },
   { id: "data", label: "Dados", icon: TableIcon, Component: DataDisplaySection },
@@ -73,15 +77,9 @@ export function App() {
         <Sidebar>
           <SidebarHeader>
             <div className="flex items-center gap-2 px-2 py-1.5">
-              <div
-                className="size-8 shrink-0 rounded-lg"
-                style={{
-                  background:
-                    "linear-gradient(120deg, var(--brand) 0%, var(--accent-foreground) 130%)",
-                }}
-              />
+              <Logo variant="mark" tone="on-dark" height={32} />
               <div className="flex flex-col">
-                <span className="font-display text-sm font-bold">
+                <span className="font-heading text-sm font-bold">
                   PequenoCondo
                 </span>
                 <span className="text-xs text-sidebar-foreground/60">

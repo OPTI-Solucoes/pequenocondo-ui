@@ -1,14 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+/* Brand fonts, shipped with the package (Latin subset, SIL OFL: see licenses/). */
+@font-face { font-family: "Syne"; src: url("/fonts/Syne-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Syne"; src: url("/fonts/Syne-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Syne"; src: url("/fonts/Syne-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: 'Bricolage Grotesque', var(--font-sans);
     --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-    --font-display: 'Syne', 'Trebuchet MS', sans-serif;
+    --font-display: var(--font-heading);
+    --font-wordmark: 'Syne', system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,101 +62,224 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* PequenoCondo brand palette (tokens.json) */
+    --color-green-950: var(--green-950);
+    --color-green-900: var(--green-900);
+    --color-green-800: var(--green-800);
+    --color-green-700: var(--green-700);
+    --color-green-600: var(--green-600);
+    --color-orange-700: var(--orange-700);
+    --color-orange-600: var(--orange-600);
+    --color-orange-500: var(--orange-500);
+    --color-orange-400: var(--orange-400);
+    --color-orange-100: var(--orange-100);
+    --color-cream-200: var(--cream-200);
+    --color-cream-100: var(--cream-100);
+    --color-cream-50: var(--cream-50);
+    --color-danger: var(--danger);
+    --color-danger-on-dark: var(--danger-on-dark);
+    --color-surface-app: var(--surface-app);
+    --color-surface-app-raised: var(--surface-app-raised);
+    --color-surface-card: var(--surface-card);
+    --color-surface-card-dark: var(--surface-card-dark);
+    --color-surface-tile-active: var(--surface-tile-active);
+    --color-surface-tile-inactive: var(--surface-tile-inactive);
+    --color-text-on-dark: var(--text-on-dark);
+    --color-text-on-dark-muted: var(--text-on-dark-muted);
+    --color-text-on-light: var(--text-on-light);
+    --color-text-on-light-muted: var(--text-on-light-muted);
+    --color-text-on-tile-active: var(--text-on-tile-active);
+    --color-text-on-tile-inactive: var(--text-on-tile-inactive);
+    --color-border-on-dark: var(--border-on-dark);
+    --color-border-on-light: var(--border-on-light);
 }
 
+/* Literal brand tokens: `static` keeps them in the published CSS as variables
+   (var(--radius-md), var(--shadow-card), ...) even when no utility uses them. */
+@theme static {
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 24px;
+    --radius-3xl: 24px;
+    --radius-4xl: 999px;
+    --radius-pill: 999px;
+    --shadow-card: 0 8px 24px rgba(15, 42, 30, 0.28);
+    --shadow-tile: 0 4px 12px rgba(15, 42, 30, 0.35);
+    --shadow-raised: 0 2px 6px rgba(15, 42, 30, 0.4);
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* PequenoCondo design system: brand tokens (source: tokens.json / bundle.css) */
 :root {
-    /* PequenoCondo — areia / grafite / terracota / verde-mata */
-    --background: #F4F1EA;
-    --foreground: #2B2D42;
-    --card: #FFFFFF;
-    --card-foreground: #2B2D42;
-    --popover: #FFFFFF;
-    --popover-foreground: #2B2D42;
-    --primary: #D96B43;
-    --primary-foreground: #FFFFFF;
-    --secondary: #ECE7DB;
-    --secondary-foreground: #2B2D42;
-    --muted: #DFD8C7;
-    --muted-foreground: #5B5E72;
-    --accent: #E7EEEA;
-    --accent-foreground: #1B4332;
-    --destructive: #B23A2E;
-    --destructive-foreground: #FFFFFF;
-    --success: #2F7A4F;
-    --success-foreground: #FFFFFF;
-    --warning: #BD5734;
-    --warning-foreground: #FFFFFF;
-    --info: #1697F6;
-    --info-foreground: #FFFFFF;
-    --brand: #D96B43;
-    --brand-foreground: #4E2116;
-    --border: #DFD8C7;
-    --input: #C9BFA6;
-    --ring: #1697F6;
-    --chart-1: #D96B43;
-    --chart-2: #1B4332;
-    --chart-3: #1697F6;
-    --chart-4: #E38856;
-    --chart-5: #3F6E52;
-    --radius: 1.25rem;
-    --sidebar: #1B4332;
-    --sidebar-foreground: #F4F1EA;
-    --sidebar-primary: #D96B43;
-    --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #234634;
-    --sidebar-accent-foreground: #F4F1EA;
-    --sidebar-border: #234634;
-    --sidebar-ring: #1697F6;
+    --green-950: #0f2a1e;
+    --green-900: #173a29;
+    --green-800: #1e4a34;
+    --green-700: #296242;
+    --green-600: #3a7d57;
+    --orange-700: #9c4b21;
+    --orange-600: #c1652f;
+    --orange-500: #d67c3f;
+    --orange-400: #e39a63;
+    --orange-100: #f6e2d1;
+    --cream-100: #f4f2e6;
+    --cream-50: #faf8ef;
+    --cream-200: #e8e4cf;
+    --white: #ffffff;
+    --red-500: #c0503f;
+    --red-600: #b0453a;
+    --red-300: #ec8a7a;
+    --surface-app: var(--green-900);
+    --surface-app-raised: var(--green-800);
+    --surface-card: var(--cream-100);
+    --surface-card-dark: var(--green-800);
+    --surface-tile-active: var(--orange-600);
+    --surface-tile-inactive: var(--cream-50);
+    --text-on-dark: var(--cream-100);
+    --text-on-dark-muted: rgba(244, 242, 230, 0.64);
+    --text-on-light: var(--green-900);
+    --text-on-light-muted: rgba(23, 58, 41, 0.72);
+    --text-on-tile-active: var(--cream-50);
+    --text-on-tile-inactive: var(--green-900);
+    --brand-accent: var(--orange-600);
+    --brand-primary: var(--green-900);
+    --border-on-dark: rgba(244, 242, 230, 0.16);
+    --border-on-light: rgba(23, 58, 41, 0.12);
+    --focus-ring: var(--orange-400);
+    --danger: var(--red-600);
+    --danger-on-dark: var(--red-300);
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    --weight-display: 700;
+    --weight-body-regular: 400;
+    --weight-body-medium: 500;
+    --weight-body-semibold: 600;
+    --weight-body-bold: 700;
+    --text-display-xl: 44px;
+    --text-display-lg: 32px;
+    --text-display-md: 24px;
+    --text-title: 20px;
+    --text-body-lg: 17px;
+    --text-body: 15px;
+    --text-body-sm: 13px;
+    --text-label: 12px;
+    --text-caption: 11px;
+    --lh-tight: 1.1;
+    --lh-snug: 1.25;
+    --lh-normal: 1.5;
+    --tracking-wide: 0.06em;
+    --tracking-wider: 0.1em;
+    --duration-fast: 120ms;
+    --duration-standard: 200ms;
 }
 
+/* Motion: nothing animates when the user asks for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-standard: 0ms;
+    }
+}
+
+/* Light theme: cream ground, green text, orange-700 primary. */
+:root {
+    --background: var(--cream-100);
+    --foreground: var(--green-900);
+    --card: var(--cream-50);
+    --card-foreground: var(--green-900);
+    --popover: var(--cream-50);
+    --popover-foreground: var(--green-900);
+    --primary: var(--orange-700);
+    --primary-foreground: var(--cream-50);
+    --secondary: var(--cream-200);
+    --secondary-foreground: var(--green-900);
+    --muted: var(--cream-200);
+    --muted-foreground: var(--text-on-light-muted);
+    --accent: var(--orange-100);
+    --accent-foreground: var(--green-900);
+    --destructive: var(--red-600);
+    --destructive-foreground: var(--cream-50);
+    --success: var(--green-600);
+    --success-foreground: var(--cream-50);
+    --warning: var(--orange-700);
+    --warning-foreground: var(--cream-50);
+    --info: var(--green-700);
+    --info-foreground: var(--cream-50);
+    --brand: var(--orange-600);
+    --brand-foreground: var(--cream-50);
+    --border: var(--border-on-light);
+    --input: var(--border-on-light);
+    --ring: var(--orange-400);
+    --chart-1: var(--orange-600);
+    --chart-2: var(--green-700);
+    --chart-3: var(--orange-400);
+    --chart-4: var(--green-600);
+    --chart-5: var(--green-900);
+    --radius: 1rem;
+    --sidebar: var(--green-900);
+    --sidebar-foreground: var(--cream-100);
+    --sidebar-primary: var(--orange-700);
+    --sidebar-primary-foreground: var(--cream-50);
+    --sidebar-accent: var(--green-800);
+    --sidebar-accent-foreground: var(--cream-100);
+    --sidebar-border: var(--border-on-dark);
+    --sidebar-ring: var(--orange-400);
+}
+
+/* Dark theme: the brand's own look, green-900 app surface. */
 .dark {
-    --background: #16140F;
-    --foreground: #F4F1EA;
-    --card: #1F1C16;
-    --card-foreground: #F4F1EA;
-    --popover: #1F1C16;
-    --popover-foreground: #F4F1EA;
-    --primary: #E38856;
-    --primary-foreground: #2B1208;
-    --secondary: #2B271E;
-    --secondary-foreground: #F4F1EA;
-    --muted: #2B271E;
-    --muted-foreground: #B7AF9C;
-    --accent: #234634;
-    --accent-foreground: #E7EEEA;
-    --destructive: #E05A4A;
-    --destructive-foreground: #2B0805;
-    --success: #4CAF7D;
-    --success-foreground: #052012;
-    --warning: #E38856;
-    --warning-foreground: #2B1208;
-    --info: #4CB2FA;
-    --info-foreground: #052038;
-    --brand: #E38856;
-    --brand-foreground: #2B1208;
-    --border: #3A362B;
-    --input: #423D30;
-    --ring: #4CB2FA;
-    --chart-1: #E38856;
-    --chart-2: #3F6E52;
-    --chart-3: #4CB2FA;
-    --chart-4: #D96B43;
-    --chart-5: #9FBCAC;
-    --sidebar: #122E22;
-    --sidebar-foreground: #F4F1EA;
-    --sidebar-primary: #E38856;
-    --sidebar-primary-foreground: #2B1208;
-    --sidebar-accent: #1B4332;
-    --sidebar-accent-foreground: #F4F1EA;
-    --sidebar-border: #1B4332;
-    --sidebar-ring: #4CB2FA;
+    --background: var(--green-900);
+    --foreground: var(--cream-100);
+    --card: var(--green-800);
+    --card-foreground: var(--cream-100);
+    --popover: var(--green-800);
+    --popover-foreground: var(--cream-100);
+    --primary: var(--orange-700);
+    --primary-foreground: var(--cream-50);
+    --secondary: var(--green-800);
+    --secondary-foreground: var(--cream-100);
+    --muted: var(--green-800);
+    --muted-foreground: var(--text-on-dark-muted);
+    --accent: var(--green-700);
+    --accent-foreground: var(--cream-100);
+    --destructive: var(--danger-on-dark);
+    --destructive-foreground: var(--green-950);
+    --success: var(--green-600);
+    --success-foreground: var(--cream-50);
+    --warning: var(--orange-400);
+    --warning-foreground: var(--green-950);
+    --info: var(--cream-200);
+    --info-foreground: var(--green-950);
+    --brand: var(--orange-600);
+    --brand-foreground: var(--cream-50);
+    --border: var(--border-on-dark);
+    --input: var(--border-on-dark);
+    --ring: var(--orange-400);
+    --chart-1: var(--orange-500);
+    --chart-2: var(--green-600);
+    --chart-3: var(--orange-400);
+    --chart-4: var(--cream-200);
+    --chart-5: var(--orange-100);
+    --sidebar: var(--green-950);
+    --sidebar-foreground: var(--cream-100);
+    --sidebar-primary: var(--orange-700);
+    --sidebar-primary-foreground: var(--cream-50);
+    --sidebar-accent: var(--green-800);
+    --sidebar-accent-foreground: var(--cream-100);
+    --sidebar-border: var(--border-on-dark);
+    --sidebar-ring: var(--orange-400);
 }
 
 @layer base {
@@ -172,4 +308,9 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Syne is for the wordmark only (it lives in the logo files). */
+.font-wordmark {
+  font-family: var(--font-wordmark);
 }
