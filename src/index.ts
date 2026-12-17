@@ -63,6 +63,8 @@ export * from "./components/ui/toggle"
 export * from "./components/ui/toggle-group"
 export * from "./components/ui/tooltip"
 
+export * from "./components/brand/logo"
+
 export * from "./components/theme-provider"
 export * from "./hooks/use-mobile"
 export * from "./lib/utils"
