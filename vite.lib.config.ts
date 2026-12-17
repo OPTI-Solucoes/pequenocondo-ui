@@ -1,5 +1,6 @@
+import fs from "node:fs"
 import path from "node:path"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import dts from "vite-plugin-dts"
@@ -10,10 +11,44 @@ const externalDeps = [
   ...Object.keys(pkg.peerDependencies ?? {}),
 ]
 
+// The library build inlines every asset it processes. Fonts and logos must stay
+// real files in the package, so they live in public/ and this plugin ships them
+// as dist-lib/fonts/* and dist-lib/logos/*, and makes the published CSS point at
+// ./fonts/* (relative to styles.css).
+function brandAssets(): Plugin {
+  const folders = ["fonts", "logos"]
+  return {
+    name: "pequenocondo-brand-assets",
+    writeBundle(options) {
+      const css = path.resolve(options.dir ?? "dist-lib", "styles.css")
+      fs.writeFileSync(
+        css,
+        fs
+          .readFileSync(css, "utf8")
+          .replace(/url\((["']?)\/fonts\//g, "url($1./fonts/")
+      )
+    },
+    generateBundle() {
+      for (const folder of folders) {
+        const dir = path.resolve(import.meta.dirname, "public", folder)
+        if (!fs.existsSync(dir)) continue
+        for (const name of fs.readdirSync(dir)) {
+          this.emitFile({
+            type: "asset",
+            fileName: `${folder}/${name}`,
+            source: fs.readFileSync(path.join(dir, name)),
+          })
+        }
+      }
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    brandAssets(),
     dts({
       tsconfigPath: "./tsconfig.app.json",
       include: ["src/**/*"],

@@ -12,7 +12,8 @@
     "access": "public"
   },
   "files": [
-    "dist-lib"
+    "dist-lib",
+    "licenses"
   ],
   "main": "./dist-lib/index.cjs",
   "module": "./dist-lib/index.mjs",
@@ -27,6 +28,9 @@
       "require": "./dist-lib/index.cjs"
     },
     "./styles.css": "./dist-lib/styles.css",
+    "./fonts/*": "./dist-lib/fonts/*",
+    "./logos/*": "./dist-lib/logos/*",
+    "./licenses/*": "./licenses/*",
     "./package.json": "./package.json"
   },
   "scripts": {
