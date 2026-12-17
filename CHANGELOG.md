@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- `Logo` no longer imports SVGs from `public/` (Vite warned in dev for each file). The four logos now live in `src/assets/logos/` and are still published as `dist-lib/logos/*` and the `./logos/*` export.
+- `Logo` size: the default height is now the `h-10` class instead of the HTML `height` attribute, which Tailwind's preflight (`img { height: auto }`) overrode, and `max-w-none` is gone. A `height` prop sets an inline height; an `h-*` class still overrides the default. Fixes the oversized logo in the showcase sidebar and Foundations.
+
 ## 0.2.0
 
 > **Visual change for every consumer.** Colours, corner radius, fonts and the focus ring change. Review your screens before upgrading.
